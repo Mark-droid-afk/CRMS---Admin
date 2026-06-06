@@ -1,5 +1,3 @@
-// components/promotions/types.ts
-
 export type PromotionType =
   | "Discount"
   | "Voucher"
@@ -34,7 +32,7 @@ export interface CreateStorePromotionPayload {
   description?:   string;
   promotionType:  PromotionType;
   discountValue?: number;
-  VoucherCode?:   string;
+  voucherCode?:   string;   
   startDate?:     string;
   endDate?:       string;
   status:         "draft" | "active";

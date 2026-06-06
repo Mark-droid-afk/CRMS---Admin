@@ -32,11 +32,11 @@ const STATUS_STYLE: Record<StorePromotionStatus, { bg: string; color: string; la
 };
 
 const PROMOTION_TYPE_STYLE: Record<PromotionType, { label: string; icon: string; bg: string; color: string }> = {
-  discount:        { label: "Discount",        icon: "ti-percentage",   bg: "#FAEEDA", color: "#633806" },
-  voucher:         { label: "Voucher",         icon: "ti-ticket",       bg: "#EEEDFE", color: "#3C3489" },
-  free_shipping:   { label: "Free Shipping",   icon: "ti-truck",        bg: "#E1F5EE", color: "#085041" },
-  buy_one_get_one: { label: "Buy 1 Get 1",     icon: "ti-shopping-bag", bg: "#E6F1FB", color: "#0C447C" },
-  cashback:        { label: "Cashback",        icon: "ti-coin",         bg: "#EAF3DE", color: "#3B6D11" },
+  Discount:     { label: "Discount",      icon: "ti-percentage",   bg: "#FAEEDA", color: "#633806" },
+  Voucher:      { label: "Voucher",       icon: "ti-ticket",       bg: "#EEEDFE", color: "#3C3489" },
+  FreeShipping: { label: "Free Shipping", icon: "ti-truck",        bg: "#E1F5EE", color: "#085041" },
+  BuyOneGetOne: { label: "Buy 1 Get 1",   icon: "ti-shopping-bag", bg: "#E6F1FB", color: "#0C447C" },
+  Cashback:     { label: "Cashback",      icon: "ti-coin",         bg: "#EAF3DE", color: "#3B6D11" },
 };
 
 // ── Promotion Detail Modal ────────────────────────────────────────────────────
@@ -184,7 +184,7 @@ export function DeleteStorePromotionModal({ name, onConfirm, onCancel }: { name:
 
 // ── Create Promotion Modal ────────────────────────────────────────────────────
 
-const ALL_PROMOTION_TYPES: PromotionType[] = ["discount", "voucher", "free_shipping", "buy_one_get_one", "cashback"];
+const ALL_PROMOTION_TYPES: PromotionType[] = ["Discount", "Voucher", "FreeShipping", "BuyOneGetOne", "Cashback"];
 
 export function CreateStorePromotionModal({ onClose, onCreate }: {
   onClose: () => void;
@@ -192,7 +192,7 @@ export function CreateStorePromotionModal({ onClose, onCreate }: {
 }) {
   const [step, setStep] = useState<"form" | "confirm" | "success" | "failed">("form");
   const [form, setForm] = useState<CreateStorePromotionPayload>({
-    title: "", description: "", promotionType: "discount",
+    title: "", description: "", promotionType: "Discount",
     discountValue: undefined, voucherCode: "",
     startDate: "", endDate: "", status: "draft",
   });
@@ -212,9 +212,9 @@ export function CreateStorePromotionModal({ onClose, onCreate }: {
   function validate(): boolean {
     const e: Record<string, string> = {};
     if (!form.title.trim()) e.title = "Title is required.";
-    if (form.promotionType === "discount" && (form.discountValue === undefined || form.discountValue <= 0 || form.discountValue > 100))
+    if (form.promotionType === "Discount" && (form.discountValue === undefined || form.discountValue <= 0 || form.discountValue > 100))
       e.discountValue = "Enter a valid discount (1–100%).";
-    if (form.promotionType === "voucher" && !form.voucherCode?.trim())
+    if (form.promotionType === "Voucher" && !form.voucherCode?.trim())
       e.voucherCode = "Voucher code is required.";
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -362,7 +362,7 @@ export function CreateStorePromotionModal({ onClose, onCreate }: {
             </div>
 
             {/* Conditional fields */}
-            {form.promotionType === "discount" && (
+            {form.promotionType === "Discount" && (
               <div>
                 <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Discount Value (%) <span className="text-red-500">*</span></label>
                 <input type="number" min={1} max={100} value={form.discountValue ?? ""}
@@ -371,7 +371,7 @@ export function CreateStorePromotionModal({ onClose, onCreate }: {
                 {errors.discountValue && <p className="text-xs text-red-500 mt-1">{errors.discountValue}</p>}
               </div>
             )}
-            {form.promotionType === "voucher" && (
+            {form.promotionType === "Voucher" && (
               <div>
                 <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Voucher Code <span className="text-red-500">*</span></label>
                 <input value={form.voucherCode ?? ""}
@@ -477,7 +477,7 @@ export function EditStorePromotionModal({ promotion, onSave, onClose }: {
               rows={2} className={`${inputCls} resize-none`} />
           </div>
 
-          {promotion.promotionType === "discount" && (
+          {promotion.promotionType === "Discount" && (
             <div>
               <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Discount Value (%)</label>
               <input type="number" min={1} max={100} value={form.discountValue}
@@ -486,7 +486,7 @@ export function EditStorePromotionModal({ promotion, onSave, onClose }: {
             </div>
           )}
 
-          {promotion.promotionType === "voucher" && (
+          {promotion.promotionType === "Voucher" && (
             <div>
               <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Voucher Code</label>
               <input value={form.voucherCode}

@@ -7,11 +7,11 @@ import type { CreateStorePromotionPayload, PromotionType } from "@/components/pr
 const TODAY = new Date().toISOString().split("T")[0];
 
 const PROMOTION_TYPE_CONFIG: Record<PromotionType, { label: string; icon: string; color: string }> = {
-  discount: { label: "Discount", icon: "ti-percent", color: "#2563eb" },
-  voucher: { label: "Voucher", icon: "ti-ticket", color: "#10b981" },
-  free_shipping: { label: "Free Shipping", icon: "ti-truck", color: "#8b5cf6" },
-  buy_one_get_one: { label: "Buy 1 Get 1", icon: "ti-shopping-cart", color: "#f59e0b" },
-  cashback: { label: "Cashback", icon: "ti-wallet", color: "#14b8a6" },
+  Discount:     { label: "Discount",      icon: "ti-percent",       color: "#2563eb" },
+  Voucher:      { label: "Voucher",       icon: "ti-ticket",        color: "#10b981" },
+  FreeShipping: { label: "Free Shipping", icon: "ti-truck",         color: "#8b5cf6" },
+  BuyOneGetOne: { label: "Buy 1 Get 1",   icon: "ti-shopping-cart", color: "#f59e0b" },
+  Cashback:     { label: "Cashback",      icon: "ti-wallet",        color: "#14b8a6" },
 };
 
 function formatDisplayDate(str: string) {
@@ -48,7 +48,7 @@ function ErrorMsg({ msg }: { msg: string }) {
 }
 
 const PROMOTION_TYPES: PromotionType[] = [
-  "discount", "voucher", "free_shipping", "buy_one_get_one", "cashback",
+  "Discount", "Voucher", "FreeShipping", "BuyOneGetOne", "Cashback",
 ];
 
 const inputBase =
@@ -73,7 +73,7 @@ interface PromotionFormProps {
 export function PromotionForm({ initialData, onSuccess, onCancel, mode = "create" }: PromotionFormProps) {
   const [title,          setTitle]          = useState(initialData?.title ?? "");
   const [description,    setDescription]    = useState(initialData?.description ?? "");
-  const [promoType,      setPromoType]      = useState<PromotionType>(initialData?.promotionType ?? "discount");
+  const [promoType,      setPromoType]      = useState<PromotionType>(initialData?.promotionType ?? "Discount");
   const [discountValue,  setDiscountValue]  = useState(String(initialData?.discountValue ?? ""));
   const [voucherCode,    setVoucherCode]    = useState(initialData?.voucherCode ?? "");
   const [startDate,      setStartDate]      = useState(initialData?.startDate ?? "");
@@ -90,12 +90,12 @@ export function PromotionForm({ initialData, onSuccess, onCancel, mode = "create
     else if (title.trim().length < 3) e.title = "Title must be at least 3 characters.";
     else if (title.trim().length > 100) e.title = "Title cannot exceed 100 characters.";
 
-    if (promoType === "discount" || promoType === "cashback") {
+    if (promoType === "Discount" || promoType === "Cashback") {
       const v = Number(discountValue);
       if (!discountValue) e.discountValue = "Value is required.";
       else if (isNaN(v) || v <= 0 || v > 100) e.discountValue = "Enter a percentage between 1–100.";
     }
-    if (promoType === "voucher" && !voucherCode.trim()) {
+    if (promoType === "Voucher" && !voucherCode.trim()) {
       e.voucherCode = "Voucher code is required.";
     }
     if (startDate && endDate && endDate < startDate) {
@@ -119,8 +119,8 @@ export function PromotionForm({ initialData, onSuccess, onCancel, mode = "create
       title: title.trim(),
       description: description.trim() || undefined,
       promotionType: promoType,
-      discountValue: (promoType === "discount" || promoType === "cashback") ? Number(discountValue) : undefined,
-      voucherCode: promoType === "voucher" ? voucherCode.trim() : undefined,
+      discountValue: (promoType === "Discount" || promoType === "Cashback") ? Number(discountValue) : undefined,
+      voucherCode: promoType === "Voucher" ? voucherCode.trim() : undefined,
       startDate: startDate || undefined,
       endDate: endDate || undefined,
       status: asDraft ? "draft" : "active",
@@ -186,9 +186,9 @@ export function PromotionForm({ initialData, onSuccess, onCancel, mode = "create
       </div>
 
       {/* Discount Value — only for discount / cashback */}
-      {(promoType === "discount" || promoType === "cashback") && (
+      {(promoType === "Discount" || promoType === "Cashback") && (
         <div>
-          <FieldLabel>{promoType === "discount" ? "Discount Percentage" : "Cashback Percentage"} <Req /></FieldLabel>
+          <FieldLabel>{promoType === "Discount" ? "Discount Percentage" : "Cashback Percentage"} <Req /></FieldLabel>
           <div className="relative">
             <input
               type="number"
@@ -207,7 +207,7 @@ export function PromotionForm({ initialData, onSuccess, onCancel, mode = "create
       )}
 
       {/* Voucher Code — only for voucher */}
-      {promoType === "voucher" && (
+      {promoType === "Voucher" && (
         <div>
           <FieldLabel>Voucher Code <Req /></FieldLabel>
           <input
