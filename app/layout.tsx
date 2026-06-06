@@ -24,7 +24,7 @@ const RootLayout = ({
     >
       <body className={`${outfit.className} bg-white dark:bg-gray-900`}>
           <LayoutProvider>{children}</LayoutProvider>
-      </body>
+      </body> 
     </html>
   );
 };

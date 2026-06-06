@@ -1,6 +1,6 @@
 "use client";
 
-import type { CustomerStatus, OrderStatus, ConcernStatus, PromotionStatus } from "./types";
+import type { CustomerStatus, OrderStatus, ConcernStatus, PromotionStatus } from "@/components/types";
 type AnyStatus = CustomerStatus | OrderStatus | ConcernStatus | PromotionStatus;
 
 const CONFIG: Record<string, { bg: string; color: string; label: string }> = {

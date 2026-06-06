@@ -1,9 +1,9 @@
 "use client";
 
-import type { MarketingChannel } from "./types";
+import type { MarketingChannel } from "@/components/types";
 
 const CONFIG: Record<string, { color: string; bg: string; icon: string; label: string }> = {
-  "in-app":  { color: "#6366F1", bg: "#EEF2FF", icon: "ti-device-mobile",  label: "In-App"    },
+  "in-app":  { color: "#383842", bg: "#EEF2FF", icon: "ti-device-mobile",  label: "In-App"    },
   email:     { color: "#08851b", bg: "#DCFCE7", icon: "ti-mail",            label: "Email"     },
   sms:       { color: "#0891B2", bg: "#ECFEFF", icon: "ti-message",         label: "SMS"       },
   facebook:  { color: "#1877F2", bg: "#EEF4FF", icon: "ti-brand-facebook",  label: "Facebook"  },
