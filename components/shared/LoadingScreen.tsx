@@ -55,7 +55,7 @@ export function PromotionsSkeleton() {
         <Skeleton className="h-3 w-20" />
       </div>
 
-      {/* Campaign rows */}
+      {/* Rows */}
       <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
           <div
@@ -165,7 +165,6 @@ export function CustomerDetailSkeleton() {
             <Skeleton className="w-8 h-8 rounded-lg" />
           </div>
         </div>
-        {/* Tabs */}
         <div className="flex gap-0 px-4 sm:px-6">
           {["Overview", "Marketing", "Orders", "Feedback"].map((_, i) => (
             <Skeleton key={i} className="h-2.5 w-16 mx-4 my-3" />
@@ -175,7 +174,6 @@ export function CustomerDetailSkeleton() {
 
       {/* Body */}
       <div className="px-4 sm:px-6 pt-5 pb-6 flex flex-col lg:flex-row gap-4">
-        {/* Sidebar */}
         <div className="w-full lg:w-64 lg:flex-shrink-0">
           <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-4 flex flex-col gap-3">
             <Skeleton className="h-2.5 w-24 mb-1" />
@@ -197,8 +195,6 @@ export function CustomerDetailSkeleton() {
             </div>
           </div>
         </div>
-
-        {/* Main content */}
         <div className="flex-1 min-w-0 flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-3">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -221,7 +217,6 @@ export function CustomerDetailSkeleton() {
 export function SupportSkeleton() {
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
-      {/* Page header */}
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="flex flex-col gap-2">
           <Skeleton className="h-7 w-52" />
@@ -230,13 +225,9 @@ export function SupportSkeleton() {
         <Skeleton className="h-9 w-28 rounded-xl" />
       </div>
 
-      {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div
-            key={i}
-            className="rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center gap-3 sm:gap-4 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900"
-          >
+          <div key={i} className="rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center gap-3 sm:gap-4 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
             <Skeleton className="w-9 sm:w-11 h-9 sm:h-11 rounded-lg sm:rounded-xl flex-shrink-0" />
             <div className="flex flex-col gap-1.5 flex-1 min-w-0">
               <Skeleton className="h-6 w-10" />
@@ -246,14 +237,8 @@ export function SupportSkeleton() {
         ))}
       </div>
 
-      {/* Messenger panel */}
-      <div
-        className="flex border border-gray-200 dark:border-gray-700 rounded-xl sm:rounded-2xl overflow-hidden bg-white dark:bg-gray-900"
-        style={{ height: "calc(100dvh - 280px)", minHeight: 460 }}
-      >
-        {/* Left panel */}
+      <div className="flex border border-gray-200 dark:border-gray-700 rounded-xl sm:rounded-2xl overflow-hidden bg-white dark:bg-gray-900" style={{ height: "calc(100dvh - 280px)", minHeight: 460 }}>
         <div className="w-full md:w-[300px] lg:w-[360px] flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-gray-700">
-          {/* Inbox header */}
           <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-gray-100 dark:border-gray-800 flex items-center gap-3">
             <Skeleton className="w-8 h-8 rounded-full flex-shrink-0" />
             <Skeleton className="h-3.5 w-12" />
@@ -261,13 +246,8 @@ export function SupportSkeleton() {
             <div className="flex-1" />
             <Skeleton className="w-8 h-8 rounded-xl" />
           </div>
-          {/* Ticket rows */}
           {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="px-4 sm:px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex gap-3 items-start"
-              style={{ opacity: 1 - i * 0.12 }}
-            >
+            <div key={i} className="px-4 sm:px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex gap-3 items-start" style={{ opacity: 1 - i * 0.12 }}>
               <Skeleton className="w-11 h-11 rounded-full flex-shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0 flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
@@ -283,14 +263,141 @@ export function SupportSkeleton() {
             </div>
           ))}
         </div>
-
-        {/* Right panel — empty state */}
         <div className="flex-1 hidden md:flex flex-col items-center justify-center gap-4 bg-gray-50/40 dark:bg-gray-900/40 px-8">
           <Skeleton className="w-24 h-20 rounded-2xl" />
           <div className="flex flex-col gap-2 items-center">
             <Skeleton className="h-4 w-40" />
             <Skeleton className="h-3 w-52" />
           </div>
+        </div>
+      </div>
+
+      <style>{shimmerStyle}</style>
+    </div>
+  );
+}
+
+// ── Tickets skeleton ──────────────────────────────────────────────────────────
+
+export function TicketsSkeleton() {
+  return (
+    <div className="flex flex-col h-full">
+      {/* Page header */}
+      <div className="px-6 pt-6 pb-1 flex-shrink-0">
+        <Skeleton className="h-6 w-40 mb-2" />
+        <Skeleton className="h-3.5 w-64" />
+      </div>
+
+      {/* Tabs */}
+      <div className="px-6 border-b border-gray-200 dark:border-gray-700 mt-3 flex-shrink-0">
+        <div className="flex gap-0 -mb-px">
+          {[72, 60, 76].map((w, i) => (
+            <div key={i} className="flex items-center gap-2 px-4 py-3">
+              <Skeleton className="h-3.5" style={{ width: w }} />
+              <Skeleton className="h-5 w-5 rounded-full" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Cards */}
+      <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <div
+            key={i}
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 flex flex-col gap-3"
+            style={{ opacity: 1 - i * 0.15 }}
+          >
+            {/* Header row */}
+            <div className="flex items-center gap-2">
+              <Skeleton className="h-3.5 w-16" />
+              <Skeleton className="h-5 w-16 rounded-full" />
+              <Skeleton className="h-5 w-14 rounded-full" />
+            </div>
+            {/* Title */}
+            <Skeleton className="h-3.5" style={{ width: `${50 + (i % 3) * 12}%` }} />
+            {/* Description */}
+            <Skeleton className="h-2.5 w-full" />
+            <Skeleton className="h-2.5 w-4/5" />
+            {/* Meta */}
+            <div className="flex items-center gap-3">
+              <Skeleton className="h-2.5 w-24" />
+              <Skeleton className="h-2.5 w-2.5 rounded-full" />
+              <Skeleton className="h-2.5 w-20" />
+              <Skeleton className="h-2.5 w-2.5 rounded-full" />
+              <Skeleton className="h-2.5 w-20" />
+            </div>
+            {/* Action buttons */}
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+              <Skeleton className="h-7 w-16 rounded" />
+              <Skeleton className="h-7 w-20 rounded" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <style>{shimmerStyle}</style>
+    </div>
+  );
+}
+
+// ── Campaigns skeleton ────────────────────────────────────────────────────────
+
+export function CampaignsSkeleton() {
+  return (
+    <div className="h-full flex flex-col">
+      {/* Page header */}
+      <div className="border-b border-gray-200 dark:border-gray-800 px-6 py-4">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-6 w-36" />
+            <Skeleton className="h-3.5 w-52" />
+          </div>
+          <Skeleton className="h-9 w-36 rounded-xl flex-shrink-0" />
+        </div>
+        {/* Tabs */}
+        <div className="flex gap-1">
+          {[80, 56, 64].map((w, i) => (
+            <div key={i} className="flex items-center gap-2 px-4 py-2">
+              <Skeleton className="h-3.5" style={{ width: w }} />
+              <Skeleton className="h-4 w-6 rounded-full" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Cards grid */}
+      <div className="flex-1 overflow-y-auto p-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div
+              key={i}
+              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl p-4 flex flex-col gap-3"
+              style={{ opacity: 1 - i * 0.12 }}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2 flex-1 min-w-0">
+                  <Skeleton className="w-9 h-9 rounded-xl flex-shrink-0" />
+                  <div className="flex flex-col gap-1.5 flex-1 min-w-0">
+                    <Skeleton className="h-3.5" style={{ width: `${50 + (i % 3) * 15}%` }} />
+                    <Skeleton className="h-2.5 w-24" />
+                  </div>
+                </div>
+                <Skeleton className="h-5 w-16 rounded-full flex-shrink-0" />
+              </div>
+              <Skeleton className="h-2.5 w-full" />
+              <Skeleton className="h-2.5 w-3/4" />
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <Skeleton className="h-5 w-14 rounded-full" />
+                <Skeleton className="h-5 w-14 rounded-full" />
+                <Skeleton className="h-5 w-20 rounded-full" />
+              </div>
+              <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+                <Skeleton className="h-2.5 w-28" />
+                <Skeleton className="h-7 w-7 rounded-lg" />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -314,9 +421,9 @@ export function LoadingSpinner({ message = "Loading..." }: { message?: string })
   );
 }
 
-// ── Default export — picks the right skeleton by page name ───────────────────
+// ── Default export ────────────────────────────────────────────────────────────
 
-type PageName = "customers" | "promotions" | "support";
+type PageName = "customers" | "promotions" | "support" | "tickets" | "campaigns";
 
 export default function LoadingScreen({ page }: { page: PageName }) {
   return (
@@ -324,6 +431,8 @@ export default function LoadingScreen({ page }: { page: PageName }) {
       {page === "customers"  && <CustomerTableSkeleton />}
       {page === "promotions" && <PromotionsSkeleton />}
       {page === "support"    && <SupportSkeleton />}
+      {page === "tickets"    && <TicketsSkeleton />}
+      {page === "campaigns"  && <CampaignsSkeleton />}
     </div>
   );
 }
